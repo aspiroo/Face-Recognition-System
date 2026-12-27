@@ -242,7 +242,7 @@ model_cnn.py
 
 ## Key Design Decisions
 
-**No data leakage** — PCA is always fit on training data only and applied to val/test via `transform()`.
+ **PCA is fitted using the training partition before transforming the held-out test samples** - The current cross-validation procedure applies PCA before fold construction. Future evaluation will incorporate fold-specific preprocessing through Scikit-learn pipelines..
 
 **Auto PCA selection** — all models sweep n_components and select the best automatically rather than using a hardcoded value.
 
@@ -250,9 +250,8 @@ model_cnn.py
 
 **AT&T uses CV on training set instead of a validation set** — with only 8 training images per person, a three-way split would leave 1 image per person for validation, which is statistically meaningless. 5-fold CV on the training set is used instead.
 
-**CNN failure is intentional** — the CNN result (8.13%) demonstrates the data requirements of deep learning. CNNs need ~1,000+ images per class trained from scratch; this dataset provides 40–100 training images per person.
+**CNN failure is intentional** — the CNN result (8.13%) demonstrates the data requirements of deep learning. The CNN achieved substantially lower accuracy on the LFW dataset under the evaluated training configuration. Limited training data, model architecture and optimization choices may have contributed to this outcome. Further experiments are required to isolate their individual effects.
 
----
 
 ## Dependencies
 
@@ -272,6 +271,21 @@ pip install -r requirements.txt
 ```
 
 ---
+
+## Limitations
+
+- Limited sample sizes for individual identities.
+- Variations in illumination, pose and facial expressions.
+- Sensitivity to preprocessing and dimensionality reduction.
+- Limited evaluation of deep learning architectures.
+- Cross-validation preprocessing requires further refinement.
+
+## Future Work
+
+- Fold-specific preprocessing and hyperparameter optimization.
+- Transfer learning using pretrained visual representations.
+- Face embedding-based recognition.
+- Evaluation across additional datasets.
 
 ## Dataset Information
 
